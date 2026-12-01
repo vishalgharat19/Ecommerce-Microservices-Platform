@@ -1,0 +1,11 @@
+location = "Central India"
+resource_group_name = "rg-ecommerce-devops"
+acr_name = "replacewithuniqueacrname"
+aks_name = "aks-ecommerce-dev"
+storage_account_name = "replaceuniquestorage"
+sql_server_name = "replace-unique-sql-server"
+sql_admin_username = "sqladminuser"
+sql_admin_password = "REPLACE_WITH_STRONG_PASSWORD"
+environment = "dev"
+node_count = 1
+node_vm_size = "Standard_D2s_v5"

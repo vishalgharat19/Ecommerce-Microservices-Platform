@@ -1,0 +1,21 @@
+# Deployment checklist
+
+- [ ] Azure subscription selected
+- [ ] Resource names globally unique
+- [ ] Terraform variables copied and edited
+- [ ] Terraform plan reviewed
+- [ ] Infrastructure applied
+- [ ] ACR login works
+- [ ] Images built and pushed
+- [ ] AKS credentials fetched
+- [ ] Namespace created
+- [ ] Deployment image names updated
+- [ ] Ingress controller installed and supported
+- [ ] Kubernetes manifests applied
+- [ ] Pods ready
+- [ ] Product API tested
+- [ ] Frontend tested
+- [ ] CI service connection configured
+- [ ] CD service connection configured
+- [ ] Azure DevOps pipelines run
+- [ ] Cost review and cleanup planned

@@ -1,0 +1,48 @@
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  kubernetesServiceConnection: AKS-Connection
+  namespace: ecommerce-dev
+  acrLoginServer: REPLACE_ACR.azurecr.io
+  imageTag: latest
+
+stages:
+- stage: Deploy_Dev
+  displayName: Deploy to AKS Dev
+  jobs:
+  - deployment: Deploy
+    environment: ecommerce-dev
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - checkout: self
+          - task: KubernetesManifest@1
+            displayName: Deploy Product Service
+            inputs:
+              action: deploy
+              kubernetesServiceConnection: $(kubernetesServiceConnection)
+              namespace: $(namespace)
+              manifests: |
+                kubernetes/product-service/deployment.yaml
+                kubernetes/product-service/service.yaml
+              containers: |
+                $(acrLoginServer)/product-service:$(imageTag)
+          - task: KubernetesManifest@1
+            displayName: Deploy Frontend
+            inputs:
+              action: deploy
+              kubernetesServiceConnection: $(kubernetesServiceConnection)
+              namespace: $(namespace)
+              manifests: |
+                kubernetes/frontend/deployment.yaml
+                kubernetes/frontend/service.yaml
+              containers: |
+                $(acrLoginServer)/ecommerce-ui:$(imageTag)
+          - script: |
+              kubectl rollout status deployment/product-service -n $(namespace) --timeout=180s
+              kubectl rollout status deployment/ecommerce-ui -n $(namespace) --timeout=180s
+            displayName: Verify rollout
